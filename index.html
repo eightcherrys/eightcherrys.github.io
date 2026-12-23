@@ -32,6 +32,8 @@ h2{font-size:clamp(38px,6vw,60px)}p{margin:0;max-width:56ch}img{max-width:100%;d
 .num{font-family:Lemonada,Almarai,sans-serif;font-weight:700}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q0PQB42H9B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-Q0PQB42H9B');</script>
 </head>
 <body>
 
@@ -397,6 +399,16 @@ $('flip').onclick=()=>{st=(st+1)%ST.length;sh.className='open '+ST[st][0];$('ste
 cs.forEach((c,i)=>c.onclick=()=>{if(!live)return;const q=SC[sc];if(i!==q[1]){$('stepn').textContent=CH[i][0]+' بريئة! راقب زين.';return}
  live=false;clearTimeout(pt2);cs.forEach(k=>k.classList.remove('talk'));c.classList.add('caught');const n=q[3].slice(0,ln).filter(l=>l[0]===i).length;$('bub').style.visibility='visible';$('bub').innerHTML=`<small>مهمتها السرية</small>${q[2]}`;deal($('bub'));$('stepn').textContent=!n?'تخمين محظوظ! ما تكلمت للحين.':n<2?'قفشتها من بدري! عينك مخرج.':'انكشفت! النقطة لك.';$('act').hidden=false;$('act').textContent='مشهد ثاني';$('flip').hidden=true});
 }
+</script>
+<script>
+/* عدّاد: مين جرّب أي لعبة، ومين راح للمتجر. ما نرسل أي شي يكتبه الزائر */
+{const N={invent:'وش هالاختراع',rescue:'قسم الطوارئ',words:'فاهمني ولا أعيد',director:'غرفة المخرج'},done={};
+const name=e=>N[e.closest('section')?.id]||'عام';
+const play=g=>{if(done[g])return;done[g]=1;gtag('event','game_play',{game:g})};
+document.addEventListener('click',e=>{const a=e.target.closest('a');
+ if(a){const h=a.href;if(h.includes('eightcherrys.com'))gtag('event','store_click',{game:name(a)});else if(h.includes('wa.me'))gtag('event','whatsapp_click');else if(h.includes('tiktok.com'))gtag('event','tiktok_click');return}
+ if(e.target.closest('#table,#shoot'))play('طاولة البلياردو');else if(e.target.closest('.stage button'))play(name(e.target))},true);
+document.addEventListener('input',e=>{if(e.target.id==='exp')play(N.words)});}
 </script>
 </body>
 </html>
